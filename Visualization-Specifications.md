@@ -10,7 +10,7 @@
 * How do they model (interactive) visualizations?
 * Describe their trade-offs.
 
-Create a new section with a subheading `## UNI NAME` and write the question answers in your section.
+Create a new section with a subheading `## YOURUNI YOURNAME` and write the question answers in your section.
 
 
 ## ew2493 Eugene Wu
