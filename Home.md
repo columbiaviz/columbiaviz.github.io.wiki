@@ -3,5 +3,5 @@ This wiki contains the answers to the lecture questions.  Click on the correspon
 You need a free [github account](https://github.com/join?source=header-home) in order to edit the pages.
 
 
-* Lecture 1: [[Interactive Visualization Specifications|lec1]]
+* Lecture 1: [[Interactive Visualization Specifications|Visualization-Specifications]]
 * Lecture 2: Explanation
