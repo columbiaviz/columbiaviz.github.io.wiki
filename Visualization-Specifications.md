@@ -118,7 +118,7 @@ _cons:_
 **Vega-lite** models interactive visualization by combining graphics grammar with a new interaction grammar.  The language is meant to provide a high level language for interactivity with enough precision and flexibility that normally is only available in low level languages like Vega and D3. The language is extended to include algebra to combine single view Vega-Lite specifications to multi-view displays. Vega-lite is also extended to include high-level interaction grammar through selections and operators to transform selections for increased expressivity. Vega-Lite tradeoffs some expressiveness associated with a low-level language for gains in the conciseness and clarity of specification associated with a high-level language. 
 
 ##fp2358 Fei Peng
-**D3** 
+###D3
 D3 uses document object model(DOM) as the representation of data and enables direct inspection and operation upon it. The data users can write programs modifying DOM using API provided by D3 to conduct transformation or displaying in graph with low-level libraries. D3 supports several W3C API to access DOM but also includes special operators like data to enable extra functions.
 
 _pros:_
@@ -132,7 +132,7 @@ _cons:_
 1. users need to have extra knowledge of how the data are represented over the encapsulation of DOM
 2. hard to use for users who are not familiar with Javascript or programming
 
-**Vega-lite** 
+###Vega-lite
 Vega-lite provides high-level language to express the operation and transformation that users wish to conduct upon data. The format of Vega-lite codes is similar to json which is commonly used in data analysis. Vega-lite includes several primitives like selection, filter and proves that these components are sufficient to express common interactive data operations.
 
 _pros:_
