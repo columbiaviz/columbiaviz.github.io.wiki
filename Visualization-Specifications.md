@@ -205,8 +205,11 @@ D3 uses the standard document object model (DOM), by which you can bind input da
 Since the document object supports event listener, scene-graphs are changed when needed and the web to display it. This leads to interaction.
 
 _pros:_
+
 1. Dynamic visualizations (specified by transactions) reduce redundancy of computation.
+
 2. D3 is more powerful and compatible to javascript, as its immediate evaluation reduces internal control flow.
+
 3. Convenient. No need to redraw. More flexible.
 
 _cons:_
@@ -214,12 +217,17 @@ Browsers may need to make more efforts to cover in improving of SVG. Because fla
 
 ###Vega-lite
 How to model visualization?
+
 Vega-Lite is more general, higer level interactive data visualization. It has a new algebra, along with a bunch of operators to make view display.
+
 After the visual encodings, interaction design is composed of selections(queries), as well as the operators for transactions of selections, which is triggered by events.
+
 It seems a high level language rather than methods/algorithms delling with data.
 
 _pros:_
+
 1. With a hight level specification, it makes common methods and custom techniques more concisely described.
+
 2. Easy to find out an alternative design.
 
 _cons:_
