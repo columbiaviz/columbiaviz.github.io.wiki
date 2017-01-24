@@ -32,13 +32,11 @@ On a tool level D3 seems to be called similarly to jQuery (especially for select
 
 Web-based so creations are easily accessible.
 
-Does not require a new lexicon, rather attaches data to elements in the DOM.
+* Does not require a new lexicon, rather attaches data to elements in the DOM.
 
-Can use web-standards and typical technologies such as CSS.
-This also means that there is more support and knowledge re-use.
+* Can use web-standards and typical technologies such as CSS. This also means that there is more support and knowledge re-use.
 
-Non-capsulated control flow and representation allows easier debugging.
-This in part because there is no hidden internal state that may or may not match the users expectations. 
+* Non-capsulated control flow and representation allows easier debugging. This in part because there is no hidden internal state that may or may not match the users expectations. 
 
 **Cons:**
 
@@ -46,3 +44,26 @@ Web-based so slower than a compiled programming language.
 
 Not a “toolkitspecific scenegraph abstraction” so it is not cross-platform.
 This also means it may have a more verbose syntax.
+
+### Vega-lite
+
+**How do they model (interactive) visualizations?**
+
+The Vega-lite workflow is essentially that the user writes an extremely high level document with specific syntax. 
+Then Vega-lite compiler provides the functionality and visualization of the document after processing it and working with and optimizing the requirements specified by the users (the document mentioned a bottom-up tree traversal to remove excess elements). A lot of the interaction functionality seems to be largely built-in and unlocked with relatively simply commands.
+
+**Describe their trade-offs:**
+
+**Pros:**
+
+* User interactions are at least 2x as fast as D3.
+
+* The high level syntax allows quick development. 
+
+* This quick development helps with exploration where fast iteration is needed. 
+
+**Cons:**
+
+* The syntax is very specific to Vega-lite so there is a high learning curve.
+
+* Difficult to impossible to customize or tie into existing systems (for example D3 visualizations could be attached to server side events or time but, it seems that Vega-lite can not).
