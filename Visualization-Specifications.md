@@ -26,7 +26,7 @@ D3 uses the document-object-model elements of a browser to display/represent dat
 
 On a tool level D3 seems to be called similarly to jQuery (especially for selections) with some extra features and modules for mapping data to elements, speeding up the development of visualizations (help with layouts for example), and handling user input.
 
-Describe their trade-offs:
+**Describe their trade-offs:**
 
 **Pros:**
 
