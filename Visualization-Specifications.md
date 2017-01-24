@@ -28,7 +28,7 @@ On a tool level D3 seems to be called similarly to jQuery (especially for select
 
 **Describe their trade-offs:**
 
-**Pros:**
+_Pros:_
 
 Web-based so creations are easily accessible.
 
@@ -38,7 +38,7 @@ Web-based so creations are easily accessible.
 
 * Non-capsulated control flow and representation allows easier debugging. This in part because there is no hidden internal state that may or may not match the users expectations. 
 
-**Cons:**
+_Cons:_
 
 Web-based so slower than a compiled programming language. 
 
@@ -54,7 +54,7 @@ Then Vega-lite compiler provides the functionality and visualization of the docu
 
 **Describe their trade-offs:**
 
-**Pros:**
+_Pros:_
 
 * User interactions are at least 2x as fast as D3.
 
@@ -62,7 +62,7 @@ Then Vega-lite compiler provides the functionality and visualization of the docu
 
 * This quick development helps with exploration where fast iteration is needed. 
 
-**Cons:**
+_Cons:_
 
 * The syntax is very specific to Vega-lite so there is a high learning curve.
 
