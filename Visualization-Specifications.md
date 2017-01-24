@@ -213,6 +213,7 @@ _pros:_
 3. Convenient. No need to redraw. More flexible.
 
 _cons:_
+
 Browsers may need to make more efforts to cover in improving of SVG. Because flash has greater frame rates.
 
 ###Vega-lite
