@@ -67,3 +67,47 @@ _Cons:_
 * The syntax is very specific to Vega-lite so there is a high learning curve.
 
 * Difficult to impossible to customize or tie into existing systems (for example D3 visualizations could be attached to server side events or time but, it seems that Vega-lite can not).
+
+## gr2547 Gabriel Ryan
+
+### D3:
+
+**How do they model interactive visualizations?**
+
+D3 = Data driven documents. Uses document based model, bind data to document elements and apply transforms to generate and modify content. Somewhat similar to jquery, however in addition to modifying existing elements also enables creation of new elements for visualizing data. 
+
+**Describe trade-offs:**
+
+_pros:_
+
+* Developer has greater control over visualizations
+* Elements have built in dependency info allowing more efficient rendering of changes
+* Part of web development framework, web developers can seamlessly add it to website 
+
+_cons:_
+
+* More effort/ higher learning curve then toolkit with more abstractions
+* following svg standard can result in more verbose descriptions
+
+### Vega-Lite:
+
+**How do they model interactive visualizations?**
+
+Combine traditional graphical grammar describing how data is composed and displayed with grammar describing interaction. Intended as a high level visualization for exploratory visualation that favors conciseness over expressivity. Vega-lite spec is in json, which can generated from any language. 
+
+_pros:_
+* concise, common operations 1-2 lines of json
+* allows developer to easily specify how user will interact with chart
+
+_cons:_
+* limited ability to specify or customize visuals, seems limited to charts
+
+### DVMS:
+
+Data visualization management system. Integrate into database so that user visualization code is translated into optimized SQL.
+
+_pros:_
+* integrated sql generation allows increased performance
+
+_cons:_
+* lacking flexibility of d3 and other lower level specification languages
