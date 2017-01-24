@@ -111,3 +111,8 @@ _pros:_
 
 _cons:_
 * lacking flexibility of d3 and other lower level specification languages
+
+##gf2308 Gal Levy-Fix
+**D3** models interactive visualizations through transforming document object model based on data. Instead of providing a new proprietary framework for all features, D3 uses the existing capabilities of web standards such as HTML, SVG, and CSS. D3 resembles some low-level libraries since the document model directly specifies graphical primitive but also allows for high-level capabilities through helper modules. It being web based trades off optimization power that compiled languages have for greater accessibility and lower overhead. Leveraging existing web standards may reduce efficiency but can cut down on the learning curve of learning a new representation. 
+
+**Vega-lite** models interactive visualization by combining graphics grammar with a new interaction grammar.  The language is meant to provide a high level language for interactivity with enough precision and flexibility that normally is only available in low level languages like Vega and D3. The language is extended to include algebra to combine single view Vega-Lite specifications to multi-view displays. Vega-lite is also extended to include high-level interaction grammar through selections and operators to transform selections for increased expressivity. Vega-Lite tradeoffs some expressiveness associated with a low-level language for gains in the conciseness and clarity of specification associated with a high-level language. 
