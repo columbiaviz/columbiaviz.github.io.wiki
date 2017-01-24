@@ -68,6 +68,35 @@ _Cons:_
 
 * Difficult to impossible to customize or tie into existing systems (for example D3 visualizations could be attached to server side events or time but, it seems that Vega-lite can not).
 
+###DVMS
+
+**How do they model (interactive) visualizations?**
+
+DVMS displays the results of database queries. It delivers the data directly from a database with out another program(s) in between. The controls are essentially nested database queries. There is a two step process of the paper. 
+
+1. User maps data to objects.
+2. A compilation step of mapping objects to relational algebra.
+
+**Describe their trade-offs:**
+
+_Pros:_
+
+* The DB Query approach would lead to knowledge reuse for those used to databases.
+
+* Does't assume all results can be stored in memory. 
+
+* The declarative style is efficient allow for faster iteration. 
+
+* Brushing interactions work "automatically".
+
+* Can warn users about slow/costly queries.
+
+_Cons:_
+
+* Similar to Vega-lite, the syntax is very specific to DVMS so there is a high learning curve. Especially for those unfamiliar with database queries. 
+
+* Seem difficult to customize or tie into other systems (for example D3 visualizations could be attached to server side events or time but, it seems that Vega-lite can not).
+
 ## gr2547 Gabriel Ryan
 
 ### D3:
