@@ -174,3 +174,25 @@ _cons:_
 
 1. data that are computed during compile-time cannot be interactively modified
 2. the expressiveness of Vega-lite is not complete. It only supports common operations and cannot work in complicated scenarios since it needs to guarantee conciseness.
+
+
+##rz2361 Rong Zhou
+###D3
+D3 applies traditional document-object-model (DOM) in HTML and uses declarative, domain specific language for data visualizations on the web. Compare with other web lower-level graphic libraries, D3 is simpler to use, and it also includes modules to better help the layout and scales of data visualization.
+
+_pros:_
+* There is no extra toolkit-specific lexicon of graphical marks, which is easier for web developers to play with.
+* D3's optional modules store reusable results to avoid repetitive and unnecessary computation and make visualization process faster.
+
+_cons:_
+* Browser-frame visualization can still be slower than Flash-based frame when the data size increases.
+
+###Vega-lite
+Vega-Lite applies grammar-based language and maintains interactivity for visualization compared with other higher-level languages. Vega-Lite uses JSON, and its compiler can output a lower-level Vega language for broader range of use and various languages. Vega-Lite also uniquely introduces view composition algebra for composite views and nested views in data visualizations. Although it lacks expressiveness compared with Vega, it can provide much more clear specifications.
+
+_pros:_
+* Vega-Lite preserves better interactive functionalities compared with other high-level grammar-based languages.
+* It is also more concise and clear than other lower-level languages.
+
+_cons:_
+* Interactive components cannot be customized or refined once it is compiled.
