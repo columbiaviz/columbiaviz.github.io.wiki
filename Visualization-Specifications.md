@@ -234,3 +234,40 @@ _cons:_
 Version in the paper cannot handle interactions with selections which need compiling.
 Less expressive. 
 
+##yz3060 Ye Zhang
+
+###D3
+
+D3 enables designers to bind input data to arbitrary document elements, apply dynamic transforms to both generate and modify content. Immediate evaluation of operators further simplifies debugging and allows iterative development.
+
+D3’s atomic operand is the selection. D3 adopts the W3C Selectors API to identify document elements for selection. Operators act on selections, modifying content.
+
+_pros_:
+
+Significantly faster page loads.
+
+D3 transforms provide greater scalability
+
+_cons_:
+
+As the number of data points increases, DS provides lower frame rates than Flash.
+
+###Vega-Lite
+
+Vega-Lite combines a traditional grammar of graphics, providing visual encoding rules and a composition algebra for layered and multi-view displays, with a novel grammar of interaction.
+
+First, Vega-Lite composes singleview specifications into multi-view displays via an algebra. Second, with a high-level interaction grammar, an interaction design is composed of selections. Selections parameterize visual encodings by serving as input data.
+
+_pros_:
+
+Provide more support for interactivity than other high-level languages.
+
+More concise than those of the lower-level Vega language.
+
+_cons_:
+
+Components that are determined at compile-time cannot be interactively
+manipulated.
+
+As a higher-level grammar, Vega-Lite favors conciseness over expressivity. Highly specialized techniques cannot be expressed
+by default.
