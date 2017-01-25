@@ -271,3 +271,44 @@ manipulated.
 
 As a higher-level grammar, Vega-Lite favors conciseness over expressivity. Highly specialized techniques cannot be expressed
 by default.
+
+
+## te2245 Tom Effland
+
+### D3
+
+**How do they model (interactive) visualizations?**
+
+D3 directly maps arbitrary data objects to DOM objects in the browser using "bindings". DOM elements can be selected via "selections" and manipulated by "transformations". Transformations can be computed as functions of the bound data via left, inner, and outer joins of the selections and bound data.
+
+Instead of using an internal scene-graph, D3 treats the DOM _as_ the scene-graph.  Thus elements and styling are inherited directly from web standards like CSS and SVG.
+
+**Describe their trade-offs:**
+
+_Pros:_
+
+* Sidestepping internal scene-graph allows for greater transparency and support -- developers do not need to learn the specific semantics of encapsulation to debug visualizations or author new primitives. Instead they can use web-standards they already know (and are well documented.)
+* Immediate execution allows for efficiency gains without the need for internal dependency bookkeeping
+* By just targeting data-DOM binding and related subtasks, D3 is less monolithic and benefits from modular support/improvements in web standards without needed internal upkeep
+
+_Cons:_
+
+* Low-level of abstraction makes development of visualizations without decent prior knowledge of web development and standards have a steep learning curve
+
+### Vega-Lite
+
+**How do they model (interactive) visualizations?**
+
+Visualizations are specified via a high-level JSON description.  Charts are broken down to core visual "units", then can be composed and nested with interactive links over selections and transformations using an "interaction" grammar. The resulting specifications are compiled to Vega specifications where they are then rendered using Vega.
+
+**Describe their trade-offs:**
+
+_Pros:_
+
+* Allows for rapid iteration of visualizations using high-level grammar
+* At least 2x faster interaction speeds compared to D3
+
+_Cons:_
+
+* Specifications are specific to Vega/Vega-Lite, so has high learning-curve
+* High-level model inherently puts limit expressiveness via which primitives are implemented and are composable
