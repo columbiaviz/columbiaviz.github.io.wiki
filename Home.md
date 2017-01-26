@@ -4,5 +4,5 @@ You need a free [github account](https://github.com/join?source=header-home) in 
 
 * Lecture 1: Intro
 * Lecture 2: [[Interactive Visualization Specifications|Visualization-Specifications]]
-* Lecture 3: [[End-to-end Visualization Systems|end-to-end-vis]]
+* Lecture 3: [[End-to-end Visualization Systems|End-to-End-Visualization-Systems]]
 * Lecture 4: ..
