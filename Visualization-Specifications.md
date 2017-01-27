@@ -312,3 +312,51 @@ _Cons:_
 
 * Specifications are specific to Vega/Vega-Lite, so has high learning-curve
 * High-level model inherently puts limit expressiveness via which primitives are implemented and are composable
+
+## az2407 Alireza Zareian
+### D3
+
+**How do they model (interactive) visualizations?**
+
+D3 has a simple yet effective model. It provides a selection operation to select different elements from the HTML, and then allows to bind a specific data source to it. It then adds event listeners and animated transitions on top of it to provide a low-level yet easy to use tool to visualize almost everything.
+
+**Describe their trade-offs:**
+
+_Pros:_
+
+
+* It is very powerful and flexible since you can bind any data to any type of element and make any type of transformation. It is not just limited to a specific set of visualizations
+
+* It is web-based, so can be used easily in web applications and is also multi-platform.
+
+* The syntax is javascript, so familiar for most developers
+
+* The architecture is very simple to learn and use
+
+_Cons:_
+
+* It is low-level so in some simple applications it requires relatively high effort
+
+* It might not be as fast and reliable as alternatives which are implemented using static languages and optimized for a specific platform.
+
+### Vega-lite
+
+**How do they model (interactive) visualizations?**
+
+Vega-lite is a heavier architecture than D3. It consists of two grammars, one for graphics in general and one for interaction. The graphics grammar, unlike D3, it has a very specific and sophisticated grammar. Visualization modules have been pre-defined, and the user only uses them as building blocks to build the desired visualization. Layer, concatenation, facet, and repeat operations can arrange data points (units) in many possible forms, just by defining them with proper parameters. The interaction grammar is also more sophisticated than D3. In D3, the interaction is through event listener, and developers should write their own functions to handle each event. In Vega-Lite however, there are built-in features to let users select sets of units and perform predefined operations such as toggle, translate, and zoom on them.
+
+**Describe their trade-offs:**
+
+_Pros:_
+
+* If someone learns Vega-Lite, it is faster to make visualizations using Vega-Lite, since it provides larger building blocks
+
+* It has been optimized for visualization, so it is probably faster than D3.
+
+* It is specifically designed for interactivity. Hence, it is easier to implement interactive visualizations on it. 
+
+_Cons:_
+
+* It is not as flexible as D3. The syntax is descriptive versus procedural, which means developers cannot do whatever they want in sequences of operations. They can only describe how they want different modules of connected to form a limited number of pre-defined interfaces
+
+*It is not multi-platform and portable like D3 is. 
