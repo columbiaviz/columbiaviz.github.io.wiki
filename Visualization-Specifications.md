@@ -359,4 +359,4 @@ _Cons:_
 
 * It is not as flexible as D3. The syntax is descriptive versus procedural, which means developers cannot do whatever they want in sequences of operations. They can only describe how they want different modules of connected to form a limited number of pre-defined interfaces
 
-*It is not multi-platform and portable like D3 is. 
+* It is not multi-platform and portable like D3 is. 
