@@ -40,6 +40,8 @@ _In what specific ways does each system constrain the space of explorations that
 
 2. Rectangular tessellations are used for binning instead of alternatives like hexagons because of the faster processing times of the rectangular approach (speed in creating data visualizations being the performance metric).
 
-3. Again as a stretch of the word performance to include accurate analysis of the plots another constraint is only using color to indicate density.
+3. As another a stretch of the word performance to include accurate analysis of the plots another constraint is only using color to indicate density.
 
+_What is SQL's relationship with data visualization? What types of visualizations/interactions can it express? When is it not enough?_
 
+First, SQL is the way to access the database which holds the actual data. It also is a way to express relational algebra in order to get the data back in an arrangement that aids in visualization. The rate at which data can be attained through SQL queries is a latency cost that should be considered and thus is an important technical consideration. It can help aid in many visualizations/interactions (I'm examining the case of using the results of an SQL query immediately for the visualization and ignoring post-processing as that opens up virtually endless possibilities as long as the latency cost is paid due the computational overhead) where the data that is stored is what is directly needed for the visualization and it is especially good when using multiple tables that have a specific relationship that can be modeled as a join. Furthermore, SQL does well with filtering and grouping data based on a shared value. SQL is not as good at tasks that require the data to be aggregated in complex ways, processed (programming languages are used to make up for this deficiency), or as stated in the Polaris paper, partitioned. 
