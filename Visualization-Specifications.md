@@ -360,3 +360,43 @@ _Cons:_
 * It is not as flexible as D3. The syntax is descriptive versus procedural, which means developers cannot do whatever they want in sequences of operations. They can only describe how they want different modules of connected to form a limited number of pre-defined interfaces
 
 * It is not multi-platform and portable like D3 is. 
+
+## sh3266 Daniel Hong
+### D3
+
+**How do they model (interactive) visualizations?**
+
+D3 advocates the document object model which combines HTML, CSS, JavaScript, SVG technologies for visualization rather than introducing a toolkits with custom frameworks. D3 is a domain-specific language that depends on the web rather than being a custom toolkit. Visualizations are conducted by binding input data to document elements that are appropriately dynamically transformed.
+
+**Describe their trade-offs:**
+
+_Pros:_
+
+* Toolkits incur a high opportunity cost of expressiveness
+* Internal structures are exposed only when errors arise
+* Runtime overhead is reduced
+* Developers' knowledge of standards are leveraged
+
+_Cons:_
+
+* Custom toolkits may be more efficient and easier for quick development
+* Developers may be more familiar with existing models
+
+### Vega-lite
+
+**How do they model (interactive) visualizations?**
+
+Vega-lite makes distinctions between explanatory and exploratory, and conciseness and expressiveness. Vega-lite is a high-level grammar that supports multi-view data displays through multiple operations and enables improved interactivity that allows analysts to highlight visual elements and materialize the selected dataset. Low level flexibility available in Vega and transformation of selections adds expressibility.
+
+**Describe their trade-offs:**
+
+_Pros:_
+
+* Vega-lite is consciously designed to favor conciseness over expressiveness
+* Improved support for interactivity even with high-level grammar
+* "toggle" and "project" transform selected data
+
+_Cons:_
+
+* Relatively limited flexibility compared to low level grammar
+* Suitable for projects such as the Voyager but difficult for complex expressive analytics
