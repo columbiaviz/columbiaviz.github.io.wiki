@@ -400,3 +400,44 @@ _Cons:_
 
 * Relatively limited flexibility compared to low level grammar
 * Suitable for projects such as the Voyager but difficult for complex expressive analytics
+
+## lw2666 Luren Wang
+### D3
+
+**How do they model (interactive) visualizations?**
+
+Instead of defining its own standard, D3 follows the web standard. Thus, D3 frees the user from having to be tied to a specific framework. D3 allows the binding of data to the DOM and the creation of "data-driven" transformations to the document. It does this by making use of standards such as SVG, HTML5, and CSS. 
+
+**Describe their trade-offs:**
+
+_Pros:_
+
+* Adherence to web standards ensure that users do not have to learn framework specific features.
+* Debugging is made easier due to web standard.
+* Compared to other visualization libraries such as Bokeh, D3 allows the user to have more control.
+* Unopiniated and fast performance
+
+_Cons:_
+
+* Unlike Bokeh, more lines of code is needed to make the same visualizations.
+* Unopiniated means less abstraction for the users.
+
+### Vega-lite
+
+**How do they model (interactive) visualizations?**
+
+Vega-lite, unlike D3, is opiniated and is intended to be a high-level visualization grammar. Its grammar
+is composed of rules which describes the graphics and the interactions between graphics. Vega-lite provides
+JSON syntax to interoperability.In order to maintain expressive interaction methods despite it being a high-level specification, Vega-lite introduces an algebriac system to compose single-view specifications into multi-view displays using operations such as layer, concatenate, facet, and repeat.
+
+**Describe their trade-offs:**
+
+_Pros:_
+
+* High-level grammar with expressiveness.
+* Suitable for exploration.
+* Faster interaction speeds when compared to D3.
+
+_Cons:_
+
+* Unlike D3, which is unopiniated, Vega-lite's grammar is one other thing that the user must learn.
