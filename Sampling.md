@@ -12,7 +12,7 @@
 
 Bonus question
 
-* Sampling is a useful operation in data visualization.  Can the two (three) papers above be used for the same types of data visualizations/interactions, or is each applicable for specific scenarios?
+* Sampling is a useful operation in data visualization, but it's not clear when and how it can be best employed.  What do you imagine are the ideal or worst scenarios (e.g., the visualization, resource availability, type of data) for the sampling approaches in the above papers?
 
 Create a new section with a subheading `## YOURUNI YOURNAME` and write the question answers in your section.
 
