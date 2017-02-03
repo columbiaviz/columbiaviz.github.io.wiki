@@ -8,7 +8,7 @@
 **Questions:** These three papers are examples are example of different approaches to sampling.  
 
 * A simple approach would be to take a uniform random sample of the database, store that, and use the sample exclusively to answer database queries.  What is the fundamental problem of this approach?
-* If we want to approximate the result of a join query (e.g., SELECT ... FROM T1 JOIN T2 ON T1.a = T2.b), we might draw independent samples S1 from T1 and S2 from T2 and perform a join on S1 and S2.  What's the fundamental problem of this approach?
+* If we want to approximate the result of a join query (e.g., `SELECT ... FROM T1 JOIN T2 ON T1.a = T2.b`), we might draw independent samples S1 from T1 and S2 from T2 and perform a join on S1 and S2.  What's the fundamental problem of this approach?
 
 Bonus question
 
