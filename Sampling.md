@@ -64,7 +64,7 @@ In the _best scenario_ the desired visualization and data type allow for large e
 
 From the perspective of **PFUNK-H**, this simple approach fails to give a clear measurement of the difference between the approximated answer and the exact one. So this method won't perform well when the trade-off between accuracy and efficiency must be taken into consideration. Besides, uniform sampling is an offline method and may output arbitrary results for some complicated queries because it ignores query semantics.
 
-According to **Sample-Seek**, this approach ignores the values of entities in the database and so the data of the approximated sample database may have a different distribution from the original data. It will lead to inaccurate query results. For example, uniform sampling cannot work well for queries with aggregation SUM.
+According to **Sample+Seek**, this approach ignores the values of entities in the database and so the data of the approximated sample database may have a different distribution from the original data. It will lead to inaccurate query results. For example, uniform sampling cannot work well for queries with aggregation SUM.
 
 * If we want to approximate the result of a join query (e.g., `SELECT ... FROM T1 JOIN T2 ON T1.a = T2.b`), we might draw independent samples S1 from T1 and S2 from T2 and perform a join on S1 and S2.  What's the fundamental problem of this approach?
 
