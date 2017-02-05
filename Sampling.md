@@ -41,3 +41,20 @@ _Sampling is a useful operation in data visualization, but it's not clear when a
 Ideal would be simple easy to calculate distributions of the entire dataset with few outliers (or when outliers are not important). Also having many data points would be good but, if there are few then the entire data set could be used anyways. 
 
 Worst case would be when there are outliers and outliers are important as they could be missed even when  checking the distribution. Also if the distribution is hard to determine (possibly due to the size of the data or because of an unusual distribution, perhaps non-continuos) that would be difficult for these tools/approaches to deal with.   
+
+## gf2308 Gal Levy-Fix
+**Q1.** _A simple approach would be to take a uniform random sample of the database, store that, and use the sample exclusively to answer database queries. What is the fundamental problem of this approach?_
+
+The problem of this approach from the perspective of **PFunk-H** is that it ignores human perceptual visual accuracy. If the difference between the true data distribution and the approximated one obtained from sampling is perceptually discernible then the resulting queries will be misleading. The paper focuses on human perceptual limitations for visualization which has been studied and been assigned a functional form. It may be the case that for some datasets the error from the simple approach described above will be below the discernibility thresholds, and for other datasets it would not be. 
+
+From the perspective of **Sample + Seek** uniform sampling does not take in to account user-specified error bounds. This means that such sampling methods may result in unbounded errors, which may turn out to be unacceptable to the user. They propose a precision matric called distribution precision, which can better provide error bound guarantees. 
+
+
+**Q2.** _If we want to approximate the result of a join query (e.g., SELECT ... FROM T1 JOIN T2 ON T1.a = T2.b), we might draw independent samples S1 from T1 and S2 from T2 and perform a join on S1 and S2. What's the fundamental problem of this approach?_
+
+If the independent samples S1 and S2 are different enough from the true data T1 and T2 then the join will also be significantly different from the join of the original data. The threshold for the error rate of this approximation may be set using knowledge of human perception per **PFUNK-H** or by user specified error bounds per **Sample+Seek**. 
+
+**Bonus question.** _Sampling is a useful operation in data visualization, but it's not clear when and how it can be best employed. What do you imagine are the ideal or worst scenarios (e.g., the visualization, resource availability, type of data) for the sampling approaches in the above papers?_
+
+In the _best scenario_ the desired visualization and data type allow for large errors to be undetected by human perception and fall below the user specified error bound which will allow a large reduction in the needed sample size. Thus resulting in large performance gains. In the _worst-case_ scenario the visual and data types are very “unforgiving”. In which, case very little errors are perceptually detected and requiring a sample size very close to the true data size to be below the specified error bounds.  
+
