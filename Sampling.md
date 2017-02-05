@@ -58,3 +58,22 @@ If the independent samples S1 and S2 are different enough from the true data T1 
 
 In the _best scenario_ the desired visualization and data type allow for large errors to be undetected by human perception and fall below the user specified error bound which will allow a large reduction in the needed sample size. Thus resulting in large performance gains. In the _worst-case_ scenario the visual and data types are very “unforgiving”. In which, case very little errors are perceptually detected and requiring a sample size very close to the true data size to be below the specified error bounds.  
 
+## fp2358 Fei Peng
+
+* A simple approach would be to take a uniform random sample of the database, store that, and use the sample exclusively to answer database queries.  What is the fundamental problem of this approach?
+
+From the perspective of **PFUNK-H**, this simple approach fails to give a clear measurement of the difference between the approximated answer and the exact one. So this method won't perform well when the trade-off between accuracy and efficiency must be taken into consideration. Besides, uniform sampling is an offline method and may output arbitrary results for some complicated queries because it ignores query semantics.
+
+According to **Sample-Seek**, this approach ignores the values of entities in the database and so the data of the approximated sample database may have a different distribution from the original data. It will lead to inaccurate query results. For example, uniform sampling cannot work well for queries with aggregation SUM.
+
+* If we want to approximate the result of a join query (e.g., `SELECT ... FROM T1 JOIN T2 ON T1.a = T2.b`), we might draw independent samples S1 from T1 and S2 from T2 and perform a join on S1 and S2.  What's the fundamental problem of this approach?
+
+Since S1 and S2 are sampled independently, this process does not consider the correlation between T1 and T2. Therefore, S1 join S2 may have a different distribution compared with T1 join T2.
+
+For example, T1 and T2 are joined by T1.a = x and T2.b =x. T1 has many records of which the attribute a is equal to x. However, T2 only has one record of which the attribute b is equal to x. However, the sample approach ignores this information and outputs S2 that has no record with attribute b = x. Thus, S1 join S2 is empty whereas T2 join T2 has many records.
+
+* Sampling is a useful operation in data visualization, but it's not clear when and how it can be best employed.  What do you imagine are the ideal or worst scenarios (e.g., the visualization, resource availability, type of data) for the sampling approaches in the above papers?
+
+Most sampling methods are designed for queries with aggregation. The results of these queries are not influenced by any single record in the database. In that case, sampling can works well and answer queries rapidly. 
+
+However, if any single record must be considered to give accurate result, then sampling is not applicable. For example, normal sampling methods that consider overall distribution of dataset cannot give out correct result for query with MAX/MIN operators because outliers may be removed in the process of sampling.
