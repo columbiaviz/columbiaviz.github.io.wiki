@@ -77,3 +77,18 @@ For example, T1 and T2 are joined by T1.a = x and T2.b =x. T1 has many records o
 Most sampling methods are designed for queries with aggregation. The results of these queries are not influenced by any single record in the database. In that case, sampling can works well and answer queries rapidly. 
 
 However, if any single record must be considered to give accurate result, then sampling is not applicable. For example, normal sampling methods that consider overall distribution of dataset cannot give out correct result for query with MAX/MIN operators because outliers may be removed in the process of sampling.
+
+## gr2547 Gabriel Ryan
+
+* A simple approach would be to take a uniform random sample of the database, store that, and use the sample exclusively to answer database queries.  What is the fundamental problem of this approach?
+
+This would only give a single level of precision based on the extent of the sampling. In the case of **PFUNK-H** it may be impossible to meet the precision requirement given by the perceptual function. Uniform sampling also suffers from the problem described in **Sample Seek** of data dependent error, where some rows may be more significant than others.
+
+* If we want to approximate the result of a join query (e.g., `SELECT ... FROM T1 JOIN T2 ON T1.a = T2.b`), we might draw independent samples S1 from T1 and S2 from T2 and perform a join on S1 and S2.  What's the fundamental problem of this approach?
+
+From the perspective of **PFunk**, this has the same issue in that does not take into account a particular precision guarantee. Even if the two tables are independently sampled to a given precision, that does guarantee that queries on the join will have the same precision as the independent samples. This is similar to the issue described in Sample Seek where the precision of individual groups does not guarantee precision over all groups. 
+
+
+* Sampling is a useful operation in data visualization, but it's not clear when and how it can be best employed.  What do you imagine are the ideal or worst scenarios (e.g., the visualization, resource availability, type of data) for the sampling approaches in the above papers?
+
+I imagine sampling is best employed when the degree of required precision is known, and is be low enough to make sampling an effective optimization, and of course when data size is large enough to justify the speedup from sampling. Interactive visualizations that are of low resolution or only shown for a short period of time, for example, can likely tolerate low precisions. Another use case is providing answers to analysts that only need to understand relative trends and relationships.
