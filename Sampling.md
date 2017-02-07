@@ -137,5 +137,5 @@ If we sample the joined table directly, we might have some approximation error. 
 
 _Sampling is a useful operation in data visualization, but it's not clear when and how it can be best employed.  What do you imagine are the ideal or worst scenarios (e.g., the visualization, resource availability, type of data) for the sampling approaches in the above papers?_
 
-The best case for sampling is if the data is very large and accurate query execution is not possible, or if the data distribution is known without cost. The worst case is when accurate query can be easily computed or there are many outliers that our distribution does not model.
+The best case for sampling is if the data is very large and accurate query execution is not possible, or if the data distribution is known without cost, or if tolerable error has a large margin. The worst case is when accurate query can be easily computed, so there is no need to approximate, or there are many outliers that our distribution does not model, or high accuracy is desired.
 
