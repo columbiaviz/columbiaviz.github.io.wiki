@@ -92,3 +92,19 @@ From the perspective of **PFunk**, this has the same issue in that does not take
 * Sampling is a useful operation in data visualization, but it's not clear when and how it can be best employed.  What do you imagine are the ideal or worst scenarios (e.g., the visualization, resource availability, type of data) for the sampling approaches in the above papers?
 
 I imagine sampling is best employed when the degree of required precision is known, and is be low enough to make sampling an effective optimization, and of course when data size is large enough to justify the speedup from sampling. Interactive visualizations that are of low resolution or only shown for a short period of time, for example, can likely tolerate low precisions. Another use case is providing answers to analysts that only need to understand relative trends and relationships.
+
+## yz3060 Ye Zhang
+
+* A simple approach would be to take a uniform random sample of the database, store that, and use the sample exclusively to answer database queries.  What is the fundamental problem of this approach?
+
+From the perspective of PFunk-H, a uniform random sample does not guarantee the perceptual error. So the visualization of the random sample may result in quite a discernible difference from that of the real data.
+
+From the perspective of Sample + Seek, a uniform random sample is not guaranteed within a certain threshold of the real distribution. It can produce unbounded errors. In addition, it does not take users’ expectation of error guarantee into consideration.
+
+* If we want to approximate the result of a join query (e.g., `SELECT ... FROM T1 JOIN T2 ON T1.a = T2.b`), we might draw independent samples S1 from T1 and S2 from T2 and perform a join on S1 and S2.  What's the fundamental problem of this approach?
+
+If we draw independent samples S1 from T1 and S2 from T2 and perform a join on S1 and S2, the joint sample does not have the same distribution as the real joint data because T1 and T2 are joint on the constraint T1.a = T2.b.
+
+* Sampling is a useful operation in data visualization, but it's not clear when and how it can be best employed.  What do you imagine are the ideal or worst scenarios (e.g., the visualization, resource availability, type of data) for the sampling approaches in the above papers?
+
+In the best scenario, the size of data is large and precision is required by user, sampling is an useful optimization.
