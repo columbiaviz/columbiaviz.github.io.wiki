@@ -124,3 +124,18 @@ _Sampling is a useful operation in data visualization, but it's not clear when a
 In ideal scenario it would be nice to know the distribution of the requests load issued to the DB, query types issued to the DB and the distribution of the data in the DB in order to decide which approach to take: offline, online or a combination; in order to construct optimal samples (rendering, representativeness and size) and make them easily accessible (indexing). In addition, to know the relationship between the query type and the perceptual function with rich context and/or clear definition of what the user specified error bound is. 
 In a worst case scenario: a. the error of approximate answers is hard to define; b. it is hard to estimate the distribution of the data in the dataset, c. the assumption that the perceptual function is univariate and is monotonic does not stand anymore i.e. modeling the perceptual function becomes more complex; d. user specified error bound might be subjective and bias the results in the answer, e. highly dynamic DB where it’s hard to estimate the “size” of the query (large vs. small) in order to do precomputation of samples, and f. the nature of the data is such that indexes become very big.
 Sampling generally works well when it comes to aggregation and high tolerance of error on the user’s side which is estimable/definable upfront with good understanding of the data distribution in the database, whereas it is harder to perform well if extreme values are essential for the reliability of the query answer and error tolerance is very strict or ambiguous to define and it is hard to specify the distribution of the data in the DB. Joining tables employs another challenge to the sampling process. 
+
+## az2407 Alireza Zareian
+
+_A simple approach would be to take a uniform random sample of the database, store that, and use the sample exclusively to answer database queries.  What is the fundamental problem of this approach?_
+
+If the data has a smooth distribution with few outliers, this might be a good idea. But if the data contains important outliers that significantly affect the result of aggregation, they might be all missed by uniform sampling, and the resulting aggregation might be infinitely inaccurate.
+
+_If we want to approximate the result of a join query (e.g., `SELECT ... FROM T1 JOIN T2 ON T1.a = T2.b`), we might draw independent samples S1 from T1 and S2 from T2 and perform a join on S1 and S2.  What's the fundamental problem of this approach?_
+
+If we sample the joined table directly, we might have some approximation error. But if we sample each table first, each sampling will introduce an approximation error, and joining will have a synergic effect on the two errors. Similar to the case that if you measure two numbers each with 10% error, and multiply them, the result will have more than 20% error.
+
+_Sampling is a useful operation in data visualization, but it's not clear when and how it can be best employed.  What do you imagine are the ideal or worst scenarios (e.g., the visualization, resource availability, type of data) for the sampling approaches in the above papers?_
+
+The best case for sampling is if the data is very large and accurate query execution is not possible, or if the data distribution is known without cost. The worst case is when accurate query can be easily computed or there are many outliers that our distribution does not model.
+
