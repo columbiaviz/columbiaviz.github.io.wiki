@@ -139,3 +139,17 @@ _Sampling is a useful operation in data visualization, but it's not clear when a
 
 The best case for sampling is if the data is very large and accurate query execution is not possible, or if the data distribution is known without cost, or if tolerable error has a large margin. The worst case is when accurate query can be easily computed, so there is no need to approximate, or there are many outliers that our distribution does not model, or high accuracy is desired.
 
+## sh3266 Daniel Hong
+
+* A simple approach would be to take a uniform random sample of the database, store that, and use the sample exclusively to answer database queries.  What is the fundamental problem of this approach?
+
+As discussed in **Sample + Seek**, and previously in imMens, uniform random sampling has the disadvantage of having high probability of omitting extreme points with statistical significance. From a querying perspective, Approximate query processing must guarantee both interactive speed and precision. Random sampling concerns precision due to one of two problems proposed by **Sample + Seek**; depending on which rows are included in the sample, guaranteeing user-given error bound will be difficult. When the sample distribution greatly differs from the actual, large error will be produced. 
+**PFunk-H** proposes an online sampling algorithm to determine the threshold at which sampling should stop while the difference between the estimate and actual answers are perceptually indiscernible. But the perceptual model and optimizing the minimum resolution may not meet the user-specified error bound using random sampling.
+
+* If we want to approximate the result of a join query (e.g., `SELECT ... FROM T1 JOIN T2 ON T1.a = T2.b`), we might draw independent samples S1 from T1 and S2 from T2 and perform a join on S1 and S2.  What's the fundamental problem of this approach?
+
+CI-based approximation systems that draw random samples with certain confidence intervals do not consider errors resulting from join queries. CI for each group does not represent the CI for all groups when aggregate operations are performed across groups. When data dependent join queries are performed, the samples may contain some of the needed rows, or not contain the rows at all. In both cases, the user-given error threshold cannot be guaranteed.
+
+* Sampling is a useful operation in data visualization, but it's not clear when and how it can be best employed.  What do you imagine are the ideal or worst scenarios (e.g., the visualization, resource availability, type of data) for the sampling approaches in the above papers?
+
+The worst case is for a large portion of the data to have extreme values that are not ideal for uniform random sampling. In such cases, queries with highly selective predicates, the sample distribution would be significantly different from the actual. On the other hand, having easily predictable data with known distributional assumptions would be the best case, so that even without a large sample size, query can be accurately processed.
