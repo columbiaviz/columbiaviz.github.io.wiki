@@ -5,7 +5,7 @@
 * (optional) [Query Steering](https://columbiaviz.github.io/files/papers/steering.pdf)
 
 
-**Questions DUE TUESDAY 6PM!:** 
+**Questions DUE TUESDAY 9PM!:** 
 
 Prefetching
 
@@ -17,9 +17,4 @@ Network
 * What ideas are common between M4 and last week's sampling papers?  
 
 
-Create a new section with a subheading `## YOURUNI YOURNAME` and write the question answers in your section.
-
-
-## ew2493 Eugene Wu
-
-Example answers here
+Submit your answers on piazza: https://piazza.com/class/ivpqa35byxu4o?cid=25
