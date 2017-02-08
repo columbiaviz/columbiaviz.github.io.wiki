@@ -153,3 +153,19 @@ CI-based approximation systems that draw random samples with certain confidence 
 * Sampling is a useful operation in data visualization, but it's not clear when and how it can be best employed.  What do you imagine are the ideal or worst scenarios (e.g., the visualization, resource availability, type of data) for the sampling approaches in the above papers?
 
 The worst case is for a large portion of the data to have extreme values that are not ideal for uniform random sampling. In such cases, queries with highly selective predicates, the sample distribution would be significantly different from the actual. On the other hand, having easily predictable data with known distributional assumptions would be the best case, so that even without a large sample size, query can be accurately processed.
+
+## lw2666 Luren Wang
+
+* A simple approach would be to take a uniform random sample of the database, store that, and use the sample exclusively to answer database queries. What is the fundamental problem of this approach?
+
+PFunk-H: Unfortunately, the sample would not be guaranteed to be perceived in the same way as the data. As mentioned in PFunk-H, larger sample sizes are needed to make the approximation more and more similar to the underlying data. However, large sample sizes also tend to make the system slower, thereby inhibiting interactivity. Thus, PFunk-H solves this problem in the context of human perceptual limitations. That is, the goal is to make the approximation as efficient as possible without being perceptually discernible.
+
+Sample + Seek: According to this paper, using sampling techniques such as AQP cannot guarantee error bounds. Additionally, arbitrarily large errors may be produced in queries such as SUM. The solution in this paper was a sampling scheme called measure-biased sampling in order to have precision guaranteed within user-specified error bound.
+
+* If we want to approximate the result of a join query (e.g., SELECT ... FROM T1 JOIN T2 ON T1.a = T2.b), we might draw independent samples S1 from T1 and S2 from T2 and perform a join on S1 and S2. What's the fundamental problem of this approach?
+
+The fundamental issue is the fact that sampling distribution from S1 and S2 is not the same as resulting sampling distribution in the join.  In the paper "On Random Sampling over Joins" by Chaudhuri et al., it is stated that "the join of random samples from R1 and R2 does not give a random sample of their join". In fact, the join has a biased sample where the probability of a tuple depends on the number of tuples in R2 that is joined.
+
+* Sampling is a useful operation in data visualization, but it's not clear when and how it can be best employed. What do you imagine are the ideal or worst scenarios (e.g., the visualization, resource availability, type of data) for the sampling approaches in the above papers?
+
+Sampling is useful because of it is scalable. However, sampling also produces errors. The two above techniques deal with mitigating these errors in different ways. Specifically, PFunk-H mitigates these errors in the context of human perceptual limitations. This is useful for exploratory analysis where the analysts are not concerned with error bounds and just desire a visually acceptable representation of the underlying data. On the other hand, some situations have lower tolerances and call for a specific error bound. Thus, Sample + Seek's measure-biased sampling is useful in these instances.
