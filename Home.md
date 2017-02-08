@@ -6,9 +6,9 @@ You need a free [github account](https://github.com/join?source=header-home) in 
 * Lecture 2: [[Interactive Visualization Specifications|Visualization-Specifications]]
 * Lecture 3: Performance 1: [[End-to-end Visualization Systems|End-to-End-Visualization-Systems]]
 * Lecture 4: Performance 2: [[Sampling | Sampling]]
+* Lecture 5: Performance 3: [[Prefetching+Network | Prefetching-Network]]
 
 <!--
-* Lecture 5: Performance 3: [[Prefetching+Network | Prefetching-Network]]
 * Lecture 6: [[Specialized Systems|Specialized-Systems]]
 * Lecture 7: Performance 4: [[Dremel|Dremel]]
 * Lecture 8: [[Explanation|Explanation]]
