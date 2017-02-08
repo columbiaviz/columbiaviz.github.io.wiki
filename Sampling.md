@@ -169,3 +169,17 @@ The fundamental issue is the fact that sampling distribution from S1 and S2 is n
 * Sampling is a useful operation in data visualization, but it's not clear when and how it can be best employed. What do you imagine are the ideal or worst scenarios (e.g., the visualization, resource availability, type of data) for the sampling approaches in the above papers?
 
 Sampling is useful because of it is scalable. However, sampling also produces errors. The two above techniques deal with mitigating these errors in different ways. Specifically, PFunk-H mitigates these errors in the context of human perceptual limitations. This is useful for exploratory analysis where the analysts are not concerned with error bounds and just desire a visually acceptable representation of the underlying data. On the other hand, some situations have lower tolerances and call for a specific error bound. Thus, Sample + Seek's measure-biased sampling is useful in these instances.
+
+## te2245 Tom Effland
+
+**Q1.** _A simple approach would be to take a uniform random sample of the database, store that, and use the sample exclusively to answer database queries. What is the fundamental problem of this approach?_
+
+One fundamental problem with this approach is that outliers in the data won't be included in the sample with high probability.  Additionally, from the perspective of the readings, this sample will likely be overkill if too large or unboundedly inaccurate if too small.
+
+**Q2.** _If we want to approximate the result of a join query (e.g., SELECT ... FROM T1 JOIN T2 ON T1.a = T2.b), we might draw independent samples S1 from T1 and S2 from T2 and perform a join on S1 and S2. What's the fundamental problem of this approach?_
+ 
+The issue with this approach is a join of two samples is not equivalent to a sample of a join. This is because the two tables are correlated via the join attribute.  By sampling these tables first, we are ignoring this correlation and thus are biasing the sample from the join.
+
+**Bonus question.** _Sampling is a useful operation in data visualization, but it's not clear when and how it can be best employed. What do you imagine are the ideal or worst scenarios (e.g., the visualization, resource availability, type of data) for the sampling approaches in the above papers?_
+
+I imagine that the ideal scenarios for sampling are when we want to visualize a single static table with no outliers (or where outliers are unimportant for the visualization.) The worst case would be when outliers are critical to the visualization task or our visualization must be computed over the result of one or more joins of sampled tables.
